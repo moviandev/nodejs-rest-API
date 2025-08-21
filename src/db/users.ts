@@ -12,13 +12,13 @@ const userSchema = new mongoose.Schema({
 
 export const UserModel = mongoose.model('User', userSchema);
 
-export const getUsers = async () => await UserModel.find();
-export const getUserByEmail = async (email: string) => await UserModel.findOne({ email });
-export const getUserBySessionToken = async (sessionToken: string) => await UserModel.findOne({ 'authentication.sessionToken': sessionToken });
-export const getUserById = async (id: string) => await UserModel.findById(id);
-export const createUser = async (userData: Record<string, any>) => {
+export const getUsers = () => UserModel.find();
+export const getUserByEmail = (email: string) => UserModel.findOne({ email });
+export const getUserBySessionToken = (sessionToken: string) => UserModel.findOne({ 'authentication.sessionToken': sessionToken });
+export const getUserById = (id: string) => UserModel.findById(id);
+export const createUser = (userData: Record<string, any>) => {
   const user = new UserModel(userData);
-  return await user.save();
+  return user.save();
 }
-export const deleteUserById = async (id: string) => UserModel.findByIdAndDelete(id);
-export const updateUserById = async (id: string, userData: Record<string, any>) => await UserModel.findByIdAndUpdate(id, userData, { new: true });
+export const deleteUserById = (id: string) => UserModel.findByIdAndDelete(id);
+export const updateUserById = (id: string, userData: Record<string, any>) => UserModel.findByIdAndUpdate(id, userData, { new: true });
