@@ -11,7 +11,7 @@ export const isOwner = (req: express.Request, res: express.Response, next: expre
       return res.sendStatus(403);
     }
 
-    if (currentUserId !== id) {
+    if (currentUserId.toString() !== id) {
       return res.sendStatus(403);
     }
 
