@@ -9,12 +9,12 @@ export const signup = async (req: express.Request, res: express.Response) => {
     const { email, password, username } = req.body;
 
     if (!email || !password || !username) {
-      return res.status(400);
+      return res.sendStatus(400);
     }
 
     const existingUser = await getUserByEmail(email);
     if (existingUser) {
-      return res.status(409);
+      return res.sendStatus(409);
     }
 
     const salt = random();
@@ -40,17 +40,17 @@ export const login = async (req: express.Request, res: express.Response) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400);
+      return res.sendStatus(400);
     }
 
     const user = await getUserByEmail(email).select('+authentication.password +authentication.salt');
     if (!user) {
-      return res.status(404);
+      return res.sendStatus(404);
     }
 
     const expectedHash = authentication(password, user.authentication.salt);
     if (user.authentication.password !== expectedHash) {
-      return res.status(403).end();
+      return res.sendStatus(403);
     }
 
     const salt = random();
