@@ -1,11 +1,13 @@
 import express from 'express';
 
-import authenticationRouter from './authenticationRouter';
+import authentication from './authenticationRouter';
+import users from './userRouter';
 
 const router = express.Router();
 
 export default (): express.Router => {
-  authenticationRouter(router);
+  authentication(router);
+  users(router);
 
   return router;
 };
