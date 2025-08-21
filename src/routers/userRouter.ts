@@ -5,5 +5,5 @@ import { isAuthenticated } from '../middlewares';
 
 export default (router: express.Router) => {
   router.get('/users', isAuthenticated, getAllUsers);
-  router.delete('/deleteUser', isAuthenticated, deleteUser);
+  router.delete('/user', isAuthenticated, deleteUser);
 }
