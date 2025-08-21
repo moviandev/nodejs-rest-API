@@ -1,7 +1,7 @@
 import express from 'express';
 
-import { createUser, getUserByEmail } from 'db/users';
-import { authentication, random } from 'helpers/authenticationHelper';
+import { createUser, getUserByEmail } from '../db/users';
+import { authentication, random } from '../helpers/authenticationHelper';
 
 
 export const signup = async (req: express.Request, res: express.Response) => {
