@@ -1,9 +1,9 @@
 import express from 'express';
 
 import { deleteUser, getAllUsers } from '../controllers/userController';
-import { isAuthenticated } from '../middlewares';
+import { isAuthenticated, isOwner } from '../middlewares';
 
 export default (router: express.Router) => {
   router.get('/users', isAuthenticated, getAllUsers);
-  router.delete('/user/:id', isAuthenticated, deleteUser);
+  router.delete('/user/:id', isOwner, deleteUser);
 }
