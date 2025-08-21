@@ -6,6 +6,8 @@ import compression from 'compression';
 import cors from 'cors';
 import mongoose from 'mongoose';
 
+import router from './routers/index';
+
 const app = express();
 
 app.use(cors({
@@ -36,3 +38,5 @@ mongoose.connect(MONGO_URL);
 mongoose.connection.on('error', (err: Error) => {
   console.error('MongoDB connection error:', err);
 });
+
+app.use('/api', router());
